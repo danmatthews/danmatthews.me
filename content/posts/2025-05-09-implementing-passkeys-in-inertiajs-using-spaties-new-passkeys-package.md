@@ -36,7 +36,7 @@ return Inertia::render('Profile/Settings', [
 
 Once you’ve done this, add a few more methods and routes to your profile controller - or to a new Passkeys specific controller:
 
-```
+```php
 // POST profile.passkeys.create
 public function storePassKey();
 
@@ -177,7 +177,7 @@ public function deletePasskey(string $id)
 
 In your Login component - add a new button to allow people to log in using passkeys.
 
-```
+```svelte
 <button on:click={withPassKey}>Authenticate with a passkey</button>
 ```
 
@@ -207,4 +207,4 @@ That’s it, you’re all set!
 
 ## **Thanks for reading**
 
-If you've enjoyed this article, have any questions, or would like to chat about it - please let me know over on ~[Bluesky](https://bsky.app/profile/danmatthews.me)~.
+If you've enjoyed this article, have any questions, or would like to chat about it - please let me know over on *[Bluesky](https://bsky.app/profile/danmatthews.me)*.

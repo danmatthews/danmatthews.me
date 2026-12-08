@@ -24,3 +24,6 @@ public/.DS_Store
 auto-imports.d.ts
 components.d.ts
 /.amp/portals/*
+
+# Local-only formatting test post (see local_only in its front matter); never committed.
+/content/posts/_kitchen-sink.md

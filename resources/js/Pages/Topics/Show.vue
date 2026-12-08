@@ -3,9 +3,7 @@ import {Head, InfiniteScroll, usePage} from '@inertiajs/vue3';
 import {computed} from 'vue';
 import AppLayout from '../../Layouts/AppLayout.vue';
 import PageTitle from "../../Components/PageTitle.vue";
-import PostList from "../../Components/PostList.vue";
-import SingleBlogPostListItem from "../../Components/SingleBlogPostListItem.vue";
-import SingleLinkListItem from "../../Components/SingleLinkListItem.vue";
+import PostTable from "../../Components/PostTable.vue";
 
 const props = defineProps({
     topic: {
@@ -34,18 +32,14 @@ const canonical = computed(() => page.props.canonical);
             <link rel="canonical" :href="canonical">
         </Head>
 
-        <PageTitle class="mb-4" :title="`#${topic.name}`" />
-        <p class="text-slate-500 dark:text-slate-400 mb-12">
-            {{ topic.count }} {{ topic.count === 1 ? 'entry' : 'entries' }} under this topic.
-        </p>
+        <PageTitle
+            class="mb-10 sm:mb-12"
+            :title="`#${topic.name}`"
+            :lede="`${topic.count} ${topic.count === 1 ? 'entry' : 'entries'} under this topic.`"
+        />
 
         <InfiniteScroll data="posts">
-            <PostList v-if="posts.data?.length">
-                <template v-for="post in posts.data" :key="post.id">
-                    <SingleBlogPostListItem :post="post" v-if="post.type === 'post'" />
-                    <SingleLinkListItem :post="post" v-if="post.type === 'link'" />
-                </template>
-            </PostList>
+            <PostTable v-if="posts.data?.length" :posts="posts.data" />
         </InfiniteScroll>
     </AppLayout>
 </template>

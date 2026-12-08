@@ -35,7 +35,7 @@ The job won't be dispatched until AFTER the response has been sent to the user b
 
 But, you can also queue a closure:
 
-```
+```php
 dispatch(function () {
     Mail::to('taylor@example.com')->send(new WelcomeMessage);
 })->afterResponse();
@@ -51,7 +51,7 @@ That's fine! If you've not got queues set up, you'll likely be using the `QUEUE_
 
 Luckily, you can set the queue connection you want to dispatch things to at runtime, so do this!
 
-```
+```php
 dispatch(function () {
     Mail::to('taylor@example.com')->send(new WelcomeMessage);
 })

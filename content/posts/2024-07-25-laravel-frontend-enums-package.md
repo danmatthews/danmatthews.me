@@ -17,7 +17,7 @@ libraries like Alpine.js.
 
 Install the package:
 
-```
+```bash
 composer require intrfce/laravel-frontend-enums
 ```
 
@@ -31,7 +31,7 @@ PublishEnums::publish([
 
 Run the publish command:
 
-```
+```bash
 php artisan publish:enums-to-javascript
 ```
 

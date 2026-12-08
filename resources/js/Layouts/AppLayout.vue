@@ -2,6 +2,7 @@
 import { computed, ref, onMounted } from "vue";
 import { Head, usePage } from "@inertiajs/vue3";
 import SiteHeader from "../Components/SiteHeader.vue";
+import SiteFooter from "../Components/SiteFooter.vue";
 import NavItem from "../Components/NavItem.vue";
 import {
     DrawerContent,
@@ -35,7 +36,7 @@ onMounted(() => {
         <link rel="canonical" :href="canonical" />
     </Head>
 
-    <div class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#151515] dark:text-slate-200">
+    <div class="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-[#151515] dark:text-slate-200">
         <div
             v-if="mobileMenuOpen"
             class="fixed inset-0 z-40 bg-zinc-800/40 backdrop-blur-xs duration-150 data-closed:opacity-0 data-enter:ease-out data-leave:ease-in"
@@ -88,7 +89,7 @@ onMounted(() => {
             </nav>
         </div>
 
-        <div class="relative mx-auto max-w-5xl px-4 pb-32">
+        <div class="relative mx-auto w-full max-w-5xl flex-1 px-4 pb-24">
             <SiteHeader
                 :mobile-open="mobileMenuOpen"
                 @toggle-mobile="mobileMenuOpen = !mobileMenuOpen"
@@ -97,5 +98,7 @@ onMounted(() => {
                 <slot />
             </main>
         </div>
+
+        <SiteFooter />
     </div>
 </template>

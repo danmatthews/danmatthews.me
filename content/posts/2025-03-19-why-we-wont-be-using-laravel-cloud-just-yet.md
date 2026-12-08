@@ -55,7 +55,7 @@ I thought it was just our `npm` process that was slowing it down, but even upon 
 
 For reference, we are using `pnpm` and, running `npx pnpm run build` - so that could have something to do with it.
 
-Some deployment times ~including~ `npx pnpm run build`:
+Some deployment times *including* `npx pnpm run build`:
 
 - 7m 59s
 - 6m 18s
@@ -67,7 +67,7 @@ Now, to be fair, running `npx pnpm run build` locally DOES take nearly two minut
 npx pnpm run build  101.92s user 17.42s system 100% cpu 1:59.02 total
 ```
 
-But even deployment times ~without~  `npx pnpm run build`:
+But even deployment times *without*  `npx pnpm run build`:
 - 3m 48s
 - 3m 45s
 - 3m 40s
@@ -79,7 +79,7 @@ Compare this with our Envoyer deploy times to 6 separate worker and web servers 
 - 98 Seconds (1m 38s)
 - 97 Seconds (1m 37s)
 
-I ~know~ that this will improve with time, even for our non-npm deploys, but for now, it’s terrifying waiting that long.
+I *know* that this will improve with time, even for our non-npm deploys, but for now, it’s terrifying waiting that long.
 
 This leads nicely into my next issue…
 

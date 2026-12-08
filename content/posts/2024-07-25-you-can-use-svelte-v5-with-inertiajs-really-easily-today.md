@@ -18,7 +18,7 @@ more.
 
 Simply install the alpha preview of Svelte 5:
 
-```
+```bash
 npm install svelte@next
 ```
 

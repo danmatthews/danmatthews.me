@@ -5,11 +5,13 @@ namespace Intrfce\Graphein;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Intrfce\Graphein\Contracts\PostProcessor;
 use Intrfce\Graphein\Data\GrapheinEntry;
 use Intrfce\Graphein\Data\GrapheinPost;
 use Intrfce\Graphein\Data\GrapheinPostWithContent;
+use Intrfce\Graphein\Enums\ContentType;
 
 class Graphein
 {
@@ -17,6 +19,7 @@ class Graphein
     private const PAGES_DIR = 'graphein/pages';
     private const POSTS_DIR = 'graphein/posts';
     private const TOPICS_DIR = 'graphein/topics';
+    private const TYPES_DIR = 'graphein/types';
     private const TOPICS_INDEX_PATH = 'graphein/topics/index.json';
 
     /** @var array<class-string<PostProcessor>> */
@@ -55,6 +58,32 @@ class Graphein
         return $this->paginatorFromMeta(
             $manifest['pagination'] ?? [],
             self::PAGES_DIR,
+        );
+    }
+
+    /**
+     * Every post and link, newest first, read from the built pages.
+     *
+     * @return Collection<int, GrapheinEntry>
+     */
+    public function getAllEntries(): Collection
+    {
+        $pagination = $this->loadManifest()['pagination'] ?? [];
+
+        return collect(array_keys($pagination))
+            ->sort()
+            ->flatMap(fn ($page) => $this->loadPage(self::PAGES_DIR, (int) $page))
+            ->map(fn (array $item) => GrapheinEntry::fromPageEntry($item))
+            ->values();
+    }
+
+    public function getPaginatedPostsByType(ContentType $type): LengthAwarePaginator
+    {
+        $manifest = $this->loadManifest();
+
+        return $this->paginatorFromMeta(
+            $manifest['types'][$type->value]['pagination'] ?? [],
+            self::TYPES_DIR."/{$type->value}",
         );
     }
 

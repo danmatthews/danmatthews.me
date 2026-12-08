@@ -41,6 +41,8 @@ class BlogPostController extends Controller
                     "iso" => $meta->date->format("c"),
                     "formatted" => $meta->date->format("jS F Y"),
                 ],
+                // Rough estimate at ~200 words per minute, never less than a minute.
+                "reading_time" => max(1, (int) ceil(str_word_count(strip_tags($post->content)) / 200)),
                 "monthsAgo" => now()->diffInMonths($meta->date),
                 "topics" => $this->transformTopics($meta->topics),
                 "updated" => $meta->updated,

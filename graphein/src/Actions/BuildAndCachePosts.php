@@ -22,6 +22,7 @@ class BuildAndCachePosts
     private const POSTS_DIR = 'graphein/posts';
     private const PAGES_DIR = 'graphein/pages';
     private const TOPICS_DIR = 'graphein/topics';
+    private const TYPES_DIR = 'graphein/types';
     private const MANIFEST_PATH = 'graphein/graphein-manifest.json';
     private const TOPICS_INDEX_PATH = 'graphein/topics/index.json';
     private const LINKS_PATH = 'content/links.json';
@@ -77,8 +78,11 @@ class BuildAndCachePosts
         $this->report('label', 'Writing topic pages');
         $topics = $this->writeTopicPages($disk, $entries);
 
+        $this->report('label', 'Writing type pages');
+        $types = $this->writeTypePages($disk, $entries);
+
         $this->report('label', 'Writing manifest');
-        $this->writeManifest($disk, $posts, $pagination, $topics);
+        $this->writeManifest($disk, $posts, $pagination, $topics, $types);
 
         $this->report('success', "Built {$posts->count()} post(s)");
 
@@ -116,6 +120,15 @@ class BuildAndCachePosts
                 }
 
                 $frontMatter = $result->getFrontMatter();
+
+                // `local_only: true` posts (e.g. the formatting kitchen sink) are only
+                // built when APP_ENV=local, so they never exist in production output.
+                if (($frontMatter['local_only'] ?? false) && ! app()->environment('local')) {
+                    $this->report('line', "  · skipped local-only post {$file->getFilename()}");
+
+                    return null;
+                }
+
                 $id = $frontMatter['id'];
                 $html = $result->getContent();
                 $contentPath = self::POSTS_DIR."/{$id}-content.html";
@@ -138,7 +151,9 @@ class BuildAndCachePosts
                     'meta_url' => $disk->url($metaPath),
                     'meta_path' => $metaPath,
                 ];
-            });
+            })
+            ->filter()
+            ->values();
     }
 
     private function rootDomain(?string $url): ?string
@@ -316,7 +331,33 @@ class BuildAndCachePosts
         return $topics;
     }
 
-    private function writeManifest(Filesystem $disk, Collection $posts, array $pagination, array $topics): void
+    /**
+     * Write paginated pages per content type (posts only, links only), return per-type metadata.
+     *
+     * @return array<string, array{count: int, pagination: array}>
+     */
+    private function writeTypePages(Filesystem $disk, Collection $entries): array
+    {
+        $types = [];
+
+        foreach (ContentType::cases() as $type) {
+            $typeEntries = $entries
+                ->filter(fn (array $entry) => $entry['type'] === $type->value)
+                ->values();
+            $dir = self::TYPES_DIR."/{$type->value}";
+
+            $disk->makeDirectory($dir);
+
+            $types[$type->value] = [
+                'count' => $typeEntries->count(),
+                'pagination' => $this->writePaginatedEntries($disk, $typeEntries, $dir),
+            ];
+        }
+
+        return $types;
+    }
+
+    private function writeManifest(Filesystem $disk, Collection $posts, array $pagination, array $topics, array $types): void
     {
         $files = [];
 
@@ -348,10 +389,22 @@ class BuildAndCachePosts
             }
         }
 
+        foreach ($types as $type => $meta) {
+            foreach ($meta['pagination'] as $page => $pageMeta) {
+                $files[] = [
+                    'type' => 'type_page',
+                    'content_type' => $type,
+                    'page' => (int) $page,
+                    'url' => $pageMeta['path'],
+                ];
+            }
+        }
+
         $manifest = [
             'generated_at' => Carbon::now()->toIso8601String(),
             'pagination' => $pagination,
             'topics' => $topics,
+            'types' => $types,
             'files' => $files,
         ];
 

@@ -9,7 +9,9 @@ use Intrfce\Graphein\Data\GrapheinPostWithContent;
 
 /**
  * @method static LengthAwarePaginator<int, GrapheinEntry> getPaginatedPosts()
+ * @method static \Illuminate\Support\Collection<int, GrapheinEntry> getAllEntries()
  * @method static LengthAwarePaginator<int, GrapheinEntry> getPaginatedPostsByTopic(string $slug)
+ * @method static LengthAwarePaginator<int, GrapheinEntry> getPaginatedPostsByType(\Intrfce\Graphein\Enums\ContentType $type)
  * @method static array|null getTopic(string $slug)
  * @method static array getAllTopics()
  * @method static GrapheinPostWithContent loadPostById(string $id)

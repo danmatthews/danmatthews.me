@@ -88,14 +88,14 @@ function loadMore() {
             <link rel="canonical" :href="canonical"/>
         </Head>
 
-        <PageTitle class="mb-10" title="Miniature Painting."/>
+        <PageTitle class="mb-10 sm:mb-12" title="Miniature Painting."/>
 
         <div
-            class="max-w-2xl space-y-7 text-xl underline-links-subtle"
+            class="article-body max-w-[724px]"
             v-html="intro"
         />
 
-        <section v-if="photos.length" class="mt-16 flex items-start gap-3">
+        <section v-if="photos.length" class="mt-12 flex items-start gap-3 sm:mt-16">
             <div v-for="(column, c) in columns" :key="c" class="min-w-0 flex-1 space-y-3">
             <figure
                 v-for="{photo, index} in column"

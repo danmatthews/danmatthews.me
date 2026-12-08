@@ -5,7 +5,6 @@
 
 @source '../views/components';
 @source '../views/content';
-@source '../views/pages';
 @source '../views/vendor';
 @source '../js';
 
@@ -115,16 +114,14 @@ a:hover {
     color: var(--color-accent-strong);
 }
 
+/* The bright coral reads well on the near-black background (≈6.6:1), the darkened one doesn't. */
+.dark a:hover {
+    color: var(--color-accent);
+}
+
 .has-links {
     a {
         text-decoration: underline;
-    }
-}
-
-.underline-links-subtle {
-    a {
-        text-decoration: underline;
-        @apply decoration-gray-300 underline-offset-4 dark:decoration-zinc-600;
     }
 }
 
@@ -132,75 +129,286 @@ a:hover {
     @apply text-slate-500 dark:text-slate-400;
 }
 
-.article-styling {
-    @apply text-xl;
+/*
+  Shared typography, modelled on the Laravel blog's post page.
+  Ink (slate-900 / white) for titles and headings, muted slate for body text.
+*/
+:root {
+    --post-body: 17px;
+    --post-leading: 1.625;
+    --post-paragraph: 24px;
+    --post-section: 48px;
+    --post-figure: 32px;
 
-    .article-body {
-        @apply space-y-8;
+    @variant sm {
+        --post-section: 64px;
+        --post-figure: 64px;
+    }
+}
 
-        p {
-            @apply leading-7 text-pretty;
+/* Page and post titles: 28px, 32px from sm up. */
+.page-title {
+    @apply text-[28px]/[1.2] font-medium tracking-[-0.03em] text-pretty text-slate-900 sm:text-[32px]/[1.2] dark:text-white;
+}
+
+/* The standfirst under a title. */
+.page-lede {
+    @apply max-w-[37.25rem] text-[17px]/[1.5] font-medium tracking-[-0.01em] text-pretty text-slate-600 dark:text-slate-400;
+}
+
+/* Section headings on regular pages, matching h2s in post bodies. */
+.section-title {
+    @apply text-2xl/[1.3] font-medium tracking-[-0.02em] text-pretty text-slate-900 dark:text-white;
+    margin-top: var(--post-section);
+    margin-bottom: 24px;
+}
+
+/*
+  Rich text (post bodies and markdown on regular pages): 17px at 1.625
+  line-height, 24px between paragraphs, h2s with 64px above (48px on
+  phones) and 24px below, quiet links and inline code.
+*/
+.article-body {
+    font-size: var(--post-body);
+    line-height: var(--post-leading);
+    letter-spacing: -0.01em;
+    @apply text-slate-600 dark:text-slate-400;
+
+    > * + * {
+        margin-top: var(--post-paragraph);
+    }
+
+    p {
+        @apply text-pretty;
+    }
+
+    strong {
+        @apply font-medium text-slate-900 dark:text-white;
+    }
+
+    img {
+        @apply rounded-[2px] border;
+        margin-block: var(--post-figure);
+    }
+
+    :not(pre) > code {
+        @apply rounded-xs bg-slate-100 px-1 py-0.5 align-baseline font-mono text-[0.875em] text-slate-900 dark:bg-slate-800 dark:text-slate-100;
+        box-decoration-break: clone;
+    }
+
+    blockquote {
+        @apply bg-slate-100/50 my-10 p-6 -ml-6 text-xl/snug tracking-[-0.02em] text-pretty text-slate-900 dark:bg-white/[0.04] dark:text-slate-100;
+
+
+    }
+
+    a {
+        @apply underline decoration-current/40 underline-offset-4 hover:decoration-current;
+    }
+
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-medium text-pretty text-slate-900 dark:text-white;
+
+        strong {
+            font-weight: inherit;
         }
 
-        img {
-            @apply border rounded-sm my-2  shadow-xl;
+        code {
+            line-height: inherit;
+        }
+    }
+
+    h2 {
+        @apply text-2xl/[1.3] tracking-[-0.02em];
+        margin-top: var(--post-section);
+    }
+
+    h3 {
+        @apply mt-12 text-xl/[1.4] tracking-[-0.02em];
+    }
+
+    h4 {
+        @apply mt-10 text-lg/normal;
+    }
+
+    h5,
+    h6 {
+        @apply mt-10 text-base/relaxed;
+    }
+
+    /* Headings sit closer to the content they introduce. */
+    h2 + * {
+        margin-top: 24px;
+    }
+
+    h3 + * {
+        margin-top: 12px;
+    }
+
+    :is(h4, h5, h6) + * {
+        margin-top: 8px;
+    }
+
+    > :first-child {
+        margin-top: 0;
+    }
+
+    ul,
+    ol {
+        @apply pl-6;
+    }
+
+    ol {
+        @apply list-decimal;
+    }
+
+    ul {
+        @apply list-disc;
+    }
+
+    li {
+        @apply my-2 marker:text-slate-400 dark:marker:text-slate-500;
+    }
+
+    pre {
+        margin-block: 32px;
+    }
+
+    /* GitHub-flavoured extras: tables, strikethrough, task lists, rules. */
+
+    table {
+        @apply w-full border-collapse text-[15px]/[1.5];
+        margin-block: 32px;
+    }
+
+    th,
+    td {
+        @apply border-b px-3 py-2.5 align-top;
+
+        &:first-child {
+            @apply pl-0;
         }
 
-        p code,
-        li code,
-        li code {
-            @apply bg-gray-100 px-1 text-sm font-mono dark:bg-zinc-800 dark:text-zinc-200;
+        &:last-child {
+            @apply pr-0;
         }
+    }
 
-        blockquote {
-            @apply bg-gray-100 p-4 border-l-2 border-accent text-gray-700 shadow dark:bg-zinc-800 dark:text-zinc-300;
+    th {
+        @apply font-medium text-slate-900 dark:text-white;
+    }
+
+    /* Browsers centre <th> by default; only alignment set in the markdown should apply. */
+    th:not([align]) {
+        text-align: left;
+    }
+
+    thead th {
+        @apply border-b-slate-300 dark:border-b-zinc-600;
+    }
+
+    del {
+        @apply decoration-slate-400 dark:decoration-slate-500;
+    }
+
+    li:has(> input[type="checkbox"]:first-child) {
+        @apply list-none;
+        margin-left: -1.5rem;
+    }
+
+    /* Task-list checkboxes are disabled, which greys out native ones, so draw our own. */
+    input[type="checkbox"] {
+        @apply mr-2 inline-grid size-4 appearance-none place-content-center rounded-[4px] border border-slate-300 bg-white align-[-3px] dark:border-zinc-600 dark:bg-transparent;
+
+        &:checked {
+            @apply border-accent bg-accent;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2.5-2.5a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0Z'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
         }
+    }
 
-        a {
-            text-decoration: underline;
-            @apply decoration-gray-300 underline-offset-4 dark:decoration-zinc-600;
-        }
-
-        h2 {
-            @apply text-2xl font-semibold text-pretty;
-            @apply mt-12;
-        }
-
-        h3,
-        h4,
-        h5,
-        h6 {
-            @apply text-xl font-semibold text-pretty;
-            @apply mt-12;
-        }
-
-        h2, h3, h4, h5, h6 {
-            strong {
-                font-weight: inherit;
-            }
-        }
-
-        ul,
-        ol {
-            @apply space-y-4 pl-6;
-        }
-
-        ul li {
-            @apply list-[circle] marker:text-gray-500;
-        }
-
-        ol li {
-            @apply list-[lower-roman] marker:text-gray-500;
-        }
-
+    hr {
+        @apply border-0 border-t;
+        margin-block: var(--post-section);
     }
 }
 
 
+/*
+  Code blocks, styled after ray.so's "Tailwind" frame: a rounded window with a
+  title bar (three dots, language on the right) and line numbers. Colours come
+  from the tailwind-light / tailwind-dark Phiki themes; the dark theme's values
+  arrive as --phiki-dark-* variables and are swapped in under .dark.
+*/
 pre.phiki {
-    @apply rounded-sm p-4 text-sm overflow-x-auto dark:border-zinc-600;
+    --code-dot: #e2e8f0;
+    --code-rule: rgb(0 0 0 / 10%);
+
+    @apply relative overflow-x-auto rounded-lg text-[13px]/[1.7];
+    box-shadow:
+        0 0 0 1px rgb(15 23 42 / 10%),
+        0 2px 4px 0 rgb(0 0 0 / 6%);
+
+    /* Title bar. Sticky so it stays put when long lines scroll sideways. */
+    &::before {
+        content: attr(data-language);
+        position: sticky;
+        left: 0;
+        display: block;
+        height: 34px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--code-rule);
+        text-align: right;
+        font: 500 11px/34px var(--font-sans);
+        letter-spacing: 0.02em;
+        color: var(--color-slate-400);
+        background-image:
+            radial-gradient(circle, var(--code-dot) 4.5px, transparent 5px),
+            radial-gradient(circle, var(--code-dot) 4.5px, transparent 5px),
+            radial-gradient(circle, var(--code-dot) 4.5px, transparent 5px);
+        background-size: 10px 10px;
+        background-position: 12px 12px, 30px 12px, 48px 12px;
+        background-repeat: no-repeat;
+    }
 
     code {
+        display: block;
+        width: max-content;
+        min-width: 100%;
+        padding: 16px;
         font-family: "Geist Mono", monospace;
+    }
+
+    .line-number {
+        display: inline-block;
+        margin-right: 16px;
+        text-align: right;
+        user-select: none;
+        color: var(--color-slate-400);
+    }
+}
+
+.dark pre.phiki {
+    --code-dot: #475569;
+    --code-rule: rgb(255 255 255 / 10%);
+
+    /* Override the light theme's inline colours with the dark theme's. */
+    background-color: #1e293b !important;
+    color: var(--phiki-dark-color) !important;
+    box-shadow: none;
+    outline: 1px solid rgb(210 241 255 / 25%);
+    outline-offset: -1px;
+
+    .token {
+        color: var(--phiki-dark-color, inherit) !important;
+        font-style: var(--phiki-dark-font-style, normal) !important;
+    }
+
+    .line-number {
+        color: var(--color-slate-500);
     }
 }

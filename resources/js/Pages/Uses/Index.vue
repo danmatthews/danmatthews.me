@@ -13,64 +13,64 @@ const canonical = computed(() => page.props.canonical);
             <title>Uses</title>
             <link rel="canonical" :href="canonical">
         </Head>
-        <div class="sm:px-8 mt-16 sm:mt-32">
-            <div class="mx-auto w-full max-w-7xl lg:px-8">
-                <div class="relative px-4 sm:px-8 lg:px-12">
-                    <div class="mx-auto max-w-2xl lg:max-w-5xl">
+        <div>
+            <div>
+                <div>
+                    <div>
                         <header class="max-w-2xl">
-                            <h1 class="text-4xl font-extrabold text-zinc-800 sm:text-5xl dark:text-zinc-100">
+                            <h1 class="page-title">
                                 Software I use, gadgets I love, and other things I recommend.
                             </h1>
-                            <p class="mt-6 text-base text-zinc-600 dark:text-zinc-400">
+                            <p class="page-lede mt-6">
                                 I get asked a lot about the things I use to build software, stay productive, or buy to
                                 fool myself into thinking I’m being productive when I’m really just procrastinating.
                                 Here’s a big list of all of my favorite stuff.
                             </p>
                         </header>
-                        <div class="mt-16 sm:mt-20">
-                            <div class="space-y-20">
+                        <div class="mt-10 sm:mt-12">
+                            <div class="space-y-12 sm:space-y-16">
                                 <section aria-labelledby=":S1:"
-                                         class="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
+                                         class="md:border-l md:pl-6">
                                     <div class="grid max-w-3xl grid-cols-1 items-baseline gap-y-8 md:grid-cols-4">
-                                        <h2 id=":S1:" class="text-sm font-semibold text-zinc-800 dark:text-zinc-100">
+                                        <h2 id=":S1:" class="text-sm font-medium text-slate-900 dark:text-white">
                                             Workstation</h2>
                                         <div class="md:col-span-3">
-                                            <ul role="list" class="space-y-16">
+                                            <ul role="list" class="space-y-8">
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     16” MacBook Pro, M1 Max, 64GB RAM (2021)</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         I was using an Intel-based 16” MacBook Pro prior to this and the
                                                         difference is night and day. I’ve never heard the fans turn on a
                                                         single time, even under the incredibly heavy loads I put it
                                                         through
                                                         with our various launch simulations.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Apple Pro Display XDR (Standard Glass)</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         The only display on the market if you want something HiDPI and
                                                         bigger than 27”. When you’re working at planetary scale, every
                                                         pixel you can get counts.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     IBM Model M SSK Industrial Keyboard</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         They don’t make keyboards the way they used to. I buy these any
                                                         time I see them go up for sale and keep them in storage in case I
                                                         need
                                                         parts or need to retire my main.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Apple Magic Trackpad</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         Something about all the gestures makes me feel like a wizard
                                                         with special powers. I really like feeling like a wizard with
                                                         special powers.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Herman Miller Aeron Chair</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         If I’m going to slouch in the worst ergonomic position imaginable
                                                         all day, I might as well do it in an expensive chair.</p></li>
                                             </ul>
@@ -78,31 +78,31 @@ const canonical = computed(() => page.props.canonical);
                                     </div>
                                 </section>
                                 <section aria-labelledby=":S2:"
-                                         class="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
+                                         class="md:border-l md:pl-6">
                                     <div class="grid max-w-3xl grid-cols-1 items-baseline gap-y-8 md:grid-cols-4"><h2
-                                        id=":S2:" class="text-sm font-semibold text-zinc-800 dark:text-zinc-100">
+                                        id=":S2:" class="text-sm font-medium text-slate-900 dark:text-white">
                                         Development tools</h2>
                                         <div class="md:col-span-3">
-                                            <ul role="list" class="space-y-16">
+                                            <ul role="list" class="space-y-8">
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Sublime Text 4</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         I don’t care if it’s missing all of the fancy IDE features
                                                         everyone else relies on, Sublime Text is still the best text
                                                         editor
                                                         ever made.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     iTerm2</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         I’m honestly not even sure what features I get with this that
                                                         aren’t just part of the macOS Terminal but it’s what I use.</p>
                                                 </li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     TablePlus</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         Great software for working with databases. Has saved me from
                                                         building about a thousand admin interfaces for my various
                                                         projects over the years.</p></li>
@@ -111,16 +111,16 @@ const canonical = computed(() => page.props.canonical);
                                     </div>
                                 </section>
                                 <section aria-labelledby=":S3:"
-                                         class="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
+                                         class="md:border-l md:pl-6">
                                     <div class="grid max-w-3xl grid-cols-1 items-baseline gap-y-8 md:grid-cols-4"><h2
-                                        id=":S3:" class="text-sm font-semibold text-zinc-800 dark:text-zinc-100">
+                                        id=":S3:" class="text-sm font-medium text-slate-900 dark:text-white">
                                         Design</h2>
                                         <div class="md:col-span-3">
-                                            <ul role="list" class="space-y-16">
+                                            <ul role="list" class="space-y-8">
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Figma</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         We started using Figma as just a design tool but now it’s become
                                                         our virtual whiteboard for the entire company. Never would have
                                                         expected the collaboration features to be the real hook.</p></li>
@@ -129,22 +129,22 @@ const canonical = computed(() => page.props.canonical);
                                     </div>
                                 </section>
                                 <section aria-labelledby=":S4:"
-                                         class="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
+                                         class="md:border-l md:pl-6">
                                     <div class="grid max-w-3xl grid-cols-1 items-baseline gap-y-8 md:grid-cols-4"><h2
-                                        id=":S4:" class="text-sm font-semibold text-zinc-800 dark:text-zinc-100">
+                                        id=":S4:" class="text-sm font-medium text-slate-900 dark:text-white">
                                         Productivity</h2>
                                         <div class="md:col-span-3">
-                                            <ul role="list" class="space-y-16">
+                                            <ul role="list" class="space-y-8">
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Alfred</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         It’s not the newest kid on the block but it’s still the fastest.
                                                         The Sublime Text of the application launcher world.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Reflect</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         Using a daily notes system instead of trying to keep things
                                                         organized by topics has been super powerful for me. And with
                                                         Reflect, it’s still easy for me to keep all of that stuff
@@ -152,17 +152,17 @@ const canonical = computed(() => page.props.canonical);
                                                         the
                                                         daily note.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     SavvyCal</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         Great tool for scheduling meetings while protecting my calendar
                                                         and making sure I still have lots of time for deep work during
                                                         the
                                                         week.</p></li>
                                                 <li class="group relative flex flex-col items-start"><h3
-                                                    class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+                                                    class="text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 dark:text-white">
                                                     Focus</h3>
-                                                    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                                    <p class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400">
                                                         Simple tool for blocking distracting websites when I need to just
                                                         do the work and get some momentum going.</p></li>
                                             </ul>

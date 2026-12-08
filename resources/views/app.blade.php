@@ -1,19 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full antialiased light" style="color-scheme: light">
+@php($manage = request()->is('manage', 'manage/*'))
+<html lang="en" class="h-full antialiased light" style="color-scheme: light" @if($manage) data-force-light @endif>
 <head>
 
     <script>
-        // Force light mode for now (ignores the OS colour-scheme preference).
+        // Apply the saved colour theme before first paint (see resources/js/theme.js).
         // Nuxt UI and our `dark:` utilities key off the `.dark`/`.light` class on <html>.
+        // Preference is "light" (default), "dark" or "auto"; manage pages always stay light.
         (function () {
             var el = document.documentElement;
-            el.classList.remove('dark');
-            el.classList.add('light');
-            el.style.colorScheme = 'light';
+            var pref = 'light';
+            try { pref = localStorage.getItem('theme') || 'light'; } catch (e) {}
+            var dark = !el.hasAttribute('data-force-light') && (
+                pref === 'dark' ||
+                (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            );
+            el.classList.toggle('dark', dark);
+            el.classList.toggle('light', !dark);
+            el.style.colorScheme = dark ? 'dark' : 'light';
         })();
     </script>
 
-    @php($manage = request()->is('manage', 'manage/*'))
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1{{ $manage ? ', viewport-fit=cover' : '' }}">
     <meta name="application-name" content="{{ config('app.name') }}">

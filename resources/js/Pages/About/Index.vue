@@ -26,18 +26,10 @@ const socials = computed(() => page.props.socialLinks ?? {});
             <link rel="canonical" :href="canonical"/>
         </Head>
 
-        <PageTitle class="mb-16" title="About."/>
+        <PageTitle class="mb-10 sm:mb-12" title="About."/>
 
-        <div class="flex flex-col gap-10 text-xl">
-            <div class="max-w-2xl">
-                <p>Hey there, I’m Dan.</p>
-                <div
-                    class="mt-6 space-y-7 text-xl underline-links-subtle"
-                    v-html="about"
-                />
-            </div>
-
-            <div class="grid min-h-0 grid-cols-4 gap-3 md:order-first md:aspect-[2/1] md:grid-rows-2">
+        <div class="flex flex-col gap-10 sm:gap-12">
+            <div class="grid min-h-0 grid-cols-4 gap-3 md:aspect-[2/1] md:grid-rows-2">
                 <img
                     :src="'/images/about-portrait.webp'"
                     alt="Dan Matthews holding his dog by the harbour"
@@ -70,21 +62,26 @@ const socials = computed(() => page.props.socialLinks ?? {});
                     class="col-span-2 aspect-square h-full min-h-0 w-full min-w-0 rounded-2xl object-cover md:col-span-1 md:aspect-auto"
                 />
             </div>
+
+            <div class="max-w-[724px]">
+                <p class="page-lede">Hey there, I’m Dan.</p>
+                <div class="article-body mt-6" v-html="about"/>
+            </div>
         </div>
 
-        <div class="max-w-2xl text-xl">
-            <h2 class="text-3xl mt-16 mb-6 font-semibold text-pretty">
+        <div class="max-w-[724px] text-[17px]/[1.625] tracking-[-0.01em]">
+            <h2 class="section-title">
                 Work History
             </h2>
 
-            <div class="space-y-6 text-lg">
+            <div class="space-y-5">
                 <div
                     v-for="entry in resume"
                     :key="entry.companyName"
                     class="flex items-center justify-between"
                 >
                     <div class="w-full">
-                        <p class="font-medium">
+                        <p class="font-medium text-slate-900 dark:text-white">
                             <a
                                 v-if="entry.url"
                                 :href="entry.url"
@@ -94,7 +91,7 @@ const socials = computed(() => page.props.socialLinks ?? {});
                             <span v-else>{{ entry.companyName }}</span>
                         </p>
                         <div
-                            class="flex items-center justify-between text-subtle"
+                            class="flex items-center justify-between gap-4 text-slate-600 dark:text-slate-400"
                         >
                             <p class="">{{ entry.jobTitle }}</p>
                             <p class=" ">{{ entry.start }} - {{ entry.end }}</p>
@@ -103,21 +100,21 @@ const socials = computed(() => page.props.socialLinks ?? {});
                 </div>
             </div>
 
-            <h2 class="text-3xl mt-16 mb-6 font-semibold text-pretty">
+            <h2 class="section-title">
                 Socials
             </h2>
-            <ul role="list" class="space-y-3 text-lg">
+            <ul role="list" class="space-y-2 text-slate-900 dark:text-white">
                 <li v-if="socials.bluesky" class="flex">
                     <a
                         class="group flex items-center gap-2"
                         :href="socials.bluesky"
                     >
-                        <span>Follow on Bluesky</span>
+                        <span class="underline decoration-current/40 underline-offset-4 group-hover:decoration-current">Follow on Bluesky</span>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
                             fill="currentColor"
-                            class="size-4 text-gray-400"
+                            class="size-4 text-slate-400 transition-colors group-hover:text-slate-900 dark:text-slate-500 dark:group-hover:text-white"
                         >
                             <path
                                 d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z"
@@ -133,12 +130,12 @@ const socials = computed(() => page.props.socialLinks ?? {});
                         class="group flex items-center gap-2"
                         :href="socials.instagram"
                     >
-                        <span>Follow me on Instagram</span>
+                        <span class="underline decoration-current/40 underline-offset-4 group-hover:decoration-current">Follow me on Instagram</span>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
                             fill="currentColor"
-                            class="size-4 text-gray-400"
+                            class="size-4 text-slate-400 transition-colors group-hover:text-slate-900 dark:text-slate-500 dark:group-hover:text-white"
                         >
                             <path
                                 d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z"
@@ -154,12 +151,12 @@ const socials = computed(() => page.props.socialLinks ?? {});
                         class="group flex items-center gap-2"
                         :href="socials.github"
                     >
-                        <span>Follow me on GitHub</span>
+                        <span class="underline decoration-current/40 underline-offset-4 group-hover:decoration-current">Follow me on GitHub</span>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
                             fill="currentColor"
-                            class="size-4 text-gray-400"
+                            class="size-4 text-slate-400 transition-colors group-hover:text-slate-900 dark:text-slate-500 dark:group-hover:text-white"
                         >
                             <path
                                 d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z"
@@ -175,12 +172,12 @@ const socials = computed(() => page.props.socialLinks ?? {});
                         class="group flex gap-2 items-center"
                         :href="socials.linkedin"
                     >
-                        <span>Follow me on LinkedIn</span>
+                        <span class="underline decoration-current/40 underline-offset-4 group-hover:decoration-current">Follow me on LinkedIn</span>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
                             fill="currentColor"
-                            class="size-4 text-gray-400"
+                            class="size-4 text-slate-400 transition-colors group-hover:text-slate-900 dark:text-slate-500 dark:group-hover:text-white"
                         >
                             <path
                                 d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z"
@@ -196,12 +193,12 @@ const socials = computed(() => page.props.socialLinks ?? {});
                         class="flex gap-2 items-center group"
                         href="mailto:dan@danmatthews.me"
                     >
-                        <span>Email me</span>
+                        <span class="underline decoration-current/40 underline-offset-4 group-hover:decoration-current">Email me</span>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 16 16"
                             fill="currentColor"
-                            class="size-4 text-gray-400"
+                            class="size-4 text-slate-400 transition-colors group-hover:text-slate-900 dark:text-slate-500 dark:group-hover:text-white"
                         >
                             <path
                                 d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z"

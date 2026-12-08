@@ -99,7 +99,7 @@ Open AI’s lack (removal?) of safeguards led to a suicide of a teen:
 - https://time.com/7327946/chatgpt-openai-suicide-adam-raine-lawsuit/
 - https://www.cbsnews.com/news/chatgpt-lawsuit-colordo-man-suicide-openai-sam-altman/
 
-Grok’s well documented ~DISGUSTING~ ability to remove clothes from anyone just by asking it, including **children**.
+Grok’s well documented *DISGUSTING* ability to remove clothes from anyone just by asking it, including **children**.
 
 - https://www.engadget.com/ai/elon-musks-grok-ai-posted-csam-image-following-safeguard-lapses-140521454.html
 - [IWF finds sexual imagery of children which 'appears to have been' made by Grok](https://www.bbc.co.uk/news/articles/cvg1mzlryxeo)

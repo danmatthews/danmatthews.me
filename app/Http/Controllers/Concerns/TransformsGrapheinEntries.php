@@ -29,6 +29,7 @@ trait TransformsGrapheinEntries
             "date" => [
                 "iso" => $post->date->format("c"),
                 "formatted" => $post->date->format("jS F Y"),
+                "short" => $post->date->format("jS M, Y"),
             ],
             "topics" => $this->transformTopics($post->topics),
             "url" => route("posts.show", ["blog_post" => "{$post->slug}-{$post->id}"]),
@@ -45,6 +46,7 @@ trait TransformsGrapheinEntries
             "date" => [
                 "iso" => $link->date->format("c"),
                 "formatted" => $link->date->format("jS F Y"),
+                "short" => $link->date->format("jS M, Y"),
             ],
             "topics" => $this->transformTopics($link->topics),
             "url" => $link->url,

@@ -1,13 +1,16 @@
 <script setup>
 defineProps({
-    title: {type: String, required: true}
+    title: {type: String, required: true},
+    // Optional standfirst shown under the title.
+    lede: {type: String, default: null},
 });
-
 </script>
+
 <template>
-    <div class="mb-4">
-        <h1 class="text-4xl font-extrabold text-pretty text-gray-900 sm:text-5xl dark:text-white">
-            {{ title }}</h1>
-       
-    </div>
+    <header>
+        <h1 class="page-title">{{ title }}</h1>
+        <p v-if="lede || $slots.default" class="page-lede mt-6">
+            <slot>{{ lede }}</slot>
+        </p>
+    </header>
 </template>

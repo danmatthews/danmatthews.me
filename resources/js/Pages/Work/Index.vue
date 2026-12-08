@@ -30,42 +30,40 @@ const canonical = computed(() => page.props.canonical);
             <link rel="canonical" :href="canonical" />
         </Head>
 
-        <PageTitle class="mb-16" title="Work" />
+        <PageTitle class="mb-10 sm:mb-12" title="Work" />
 
-        <div class="max-w-2xl">
-            <h2
-                class="text-2xl mt-16 mb-6 font-semibold text-pretty"
-            >
+        <div class="max-w-[724px]">
+            <h2 class="section-title mt-0!">
                 Current Position
             </h2>
-            <p class="text-xl underline-links-subtle text-slate-500 dark:text-slate-400">
-                Currently i'm the CTO over at
-                <a href="https://socialsync.io" target="_blank">Social Sync</a>.
-            </p>
+            <div class="article-body">
+                <p>
+                    Currently i'm the CTO over at
+                    <a href="https://socialsync.io" target="_blank">Social Sync</a>.
+                </p>
+            </div>
 
-            <h2
-                class="text-2xl mt-16 mb-6 font-semibold text-pretty"
-            >
+            <h2 class="section-title">
                 Open Source
             </h2>
             <div
-                class="text-xl underline-links-subtle text-slate-500 dark:text-slate-400"
+                class="article-body"
                 v-html="openSource.description"
             />
-            <ul role="list" class="mt-8 space-y-8">
+            <ul role="list" class="mt-8 space-y-6">
                 <li
                     v-for="pkg in openSource.packages"
                     :key="pkg.title"
                     class="group relative gap-8 items-center"
                 >
                     <a class="block" :href="pkg.url">
-                        <h3 class="text-xl flex gap-1 items-center">
+                        <h3 class="flex items-center gap-1.5 text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 group-hover:underline group-hover:underline-offset-4 dark:text-white">
                             <span>{{ pkg.title }}</span>
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 16 16"
                                 fill="currentColor"
-                                class="size-4 text-gray-400"
+                                class="size-4 text-slate-400 transition-colors group-hover:text-slate-900 dark:text-slate-500 dark:group-hover:text-white"
                             >
                                 <path
                                     d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z"
@@ -76,7 +74,7 @@ const canonical = computed(() => page.props.canonical);
                             </svg>
                         </h3>
                         <p
-                            class="relative z-10 mt-2 text-base leading-6 text-slate-500 dark:text-slate-400"
+                            class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400"
                         >
                             {{ pkg.description }}
                         </p>
@@ -84,25 +82,23 @@ const canonical = computed(() => page.props.canonical);
                 </li>
             </ul>
 
-            <h2
-                class="text-2xl mt-16 mb-6 font-semibold text-pretty"
-            >
+            <h2 class="section-title">
                 Everything Else
             </h2>
-            <ul role="list" class="space-y-8">
+            <ul role="list" class="space-y-6">
                 <li
                     v-for="project in everythingElse"
                     :key="project.title"
                     class="group relative gap-8 items-center"
                 >
                     <a class="block" :href="project.url">
-                        <h3 class="text-xl flex gap-1 items-center">
+                        <h3 class="flex items-center gap-1.5 text-[17px]/[1.5] font-medium tracking-[-0.01em] text-slate-900 group-hover:underline group-hover:underline-offset-4 dark:text-white">
                             <span>{{ project.title }}</span>
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 16 16"
                                 fill="currentColor"
-                                class="size-4 text-gray-400"
+                                class="size-4 text-slate-400 transition-colors group-hover:text-slate-900 dark:text-slate-500 dark:group-hover:text-white"
                             >
                                 <path
                                     d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z"
@@ -113,7 +109,7 @@ const canonical = computed(() => page.props.canonical);
                             </svg>
                         </h3>
                         <p
-                            class="relative z-10 mt-2 text-base leading-6 text-slate-500 dark:text-slate-400"
+                            class="mt-1 text-[15px]/[1.6] text-pretty text-slate-600 dark:text-slate-400"
                         >
                             {{ project.description }}
                         </p>
