@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Prepares a fresh Amp orb: PHP 8.4 + Composer, pnpm dependencies, .env, and the SQLite database.
+# Prepares both blog implementations and their local SQLite databases.
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../php"
 
 step() {
   local label="$1"
@@ -45,3 +45,35 @@ step "Database migrations" php artisan migrate --force --no-interaction
 step "pnpm install" pnpm install --frozen-lockfile
 # Feature tests render views that need public/build/manifest.json.
 step "Vite build" pnpm run build
+
+cd ../go
+install_go() {
+  local version=1.27.5
+  local archive="$HOME/.cache/go${version}.linux-amd64.tar.gz"
+  if [ ! -x "/opt/go-${version}/bin/go" ]; then
+    mkdir -p "$HOME/.cache"
+    curl --compressed -fsSL "https://go.dev/dl/go${version}.linux-amd64.tar.gz" -o "$archive"
+    local expected
+    expected=$(curl --compressed -fsSL "https://go.dev/dl/go${version}.linux-amd64.tar.gz.sha256")
+    echo "$expected  $archive" | sha256sum --check -
+    sudo mkdir -p "/opt/go-${version}"
+    sudo tar -xzf "$archive" --strip-components=1 -C "/opt/go-${version}"
+    rm "$archive"
+  fi
+  sudo ln -sfn "/opt/go-${version}/bin/go" /usr/local/bin/go
+  sudo ln -sfn "/opt/go-${version}/bin/gofmt" /usr/local/bin/gofmt
+  if [ ! -x "$HOME/.laravel/bin/laravel" ]; then
+    curl --compressed -fsSL https://laravel.com/install.sh | sh
+  fi
+  sudo ln -sfn "$HOME/.laravel/bin/laravel" /usr/local/bin/laravel
+}
+
+step "Go toolchain and Laravel installer" install_go
+[ -f .env ] || cp -- .env.example .env
+step "Go modules" go mod download
+step "Go frontend dependencies" npm ci
+if ! grep -q '^APP_KEY=base64:' .env; then
+  step "Go app key" go run . key:generate --no-interaction
+fi
+step "Go migrations" go run . migrate --force --no-interaction
+step "Go frontend build" npm run build
