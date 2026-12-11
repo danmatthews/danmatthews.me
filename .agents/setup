@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepares PHP and Go versions of the blog in a fresh Amp orb.
+# Prepares a fresh Amp orb: PHP 8.4 + Composer, pnpm dependencies, .env, and the SQLite database.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -35,25 +35,6 @@ prepare_env() {
   touch database/database.sqlite
 }
 
-install_go() {
-  local version=1.27.5
-  if command -v go >/dev/null && [[ "$(go version)" == "go version go${version} linux/amd64" ]]; then
-    return
-  fi
-  local archive="$PWD/.amp/in/orb-backup/go${version}.linux-amd64.tar.gz"
-  mkdir -p "$(dirname "$archive")"
-  curl --compressed -fsSL "https://go.dev/dl/go${version}.linux-amd64.tar.gz" -o "$archive"
-  echo "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91  $archive" | sha256sum --check
-  sudo mkdir -p "/opt/go-${version}"
-  sudo tar -C "/opt/go-${version}" --strip-components=1 -xzf "$archive"
-  sudo ln -sfn "/opt/go-${version}/bin/go" /usr/local/bin/go
-  sudo ln -sfn "/opt/go-${version}/bin/gofmt" /usr/local/bin/gofmt
-}
-
-step "Go toolchain" install_go
-if [ -f go.mod ]; then
-  step "Go modules" go mod download
-fi
 step "System packages (PHP 8.4, Composer)" install_system_packages
 step "Environment file and SQLite database" prepare_env
 step "Composer install" composer install --no-interaction --no-progress --prefer-dist
@@ -62,12 +43,5 @@ if ! grep -q '^APP_KEY=base64:' .env; then
 fi
 step "Database migrations" php artisan migrate --force --no-interaction
 step "pnpm install" pnpm install --frozen-lockfile
-# Reuse the orb's Chrome instead of downloading a second copy for Puppeteer.
-chrome=$(find "$HOME/.agent-browser/browsers" -path '*/chrome-*/chrome' -type f 2>/dev/null | sort -V | tail -1)
-if [ -n "$chrome" ]; then
-  export PUPPETEER_EXECUTABLE_PATH="$chrome"
-fi
 # Feature tests render views that need public/build/manifest.json.
 step "Vite build" pnpm run build
-step "Go build" go build -mod=readonly -o storage/go/blog .
-step "Go content and Open Graph images" storage/go/blog graphein:build-posts
