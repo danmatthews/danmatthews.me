@@ -1,6 +1,7 @@
 import inertia from '@inertiajs/vite';
 import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
+import vue from '@vitejs/plugin-vue';
+import ui from '@nuxt/ui/vite';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
@@ -17,12 +18,13 @@ export default defineConfig({
     },
     plugins: lazyPlugins(() => [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.tsx'],
+            input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: false,
             detectTls: false,
         }),
         inertia(),
-        react(),
+        vue(),
+        ui({ router: 'inertia', colorMode: false }),
         tailwindcss(),
     ]),
     server: {

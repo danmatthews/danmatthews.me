@@ -18,4 +18,8 @@
 /public/hot
 /storage/framework/air
 /storage/framework/air-queue
+/storage/*.sqlite*
+/content/posts/_kitchen-sink.md
+/auto-imports.d.ts
+/components.d.ts
 Thumbs.db

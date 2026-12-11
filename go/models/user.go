@@ -38,3 +38,7 @@ func (u User) AuthRememberToken() string {
 func CurrentUser(ctx context.Context) *User {
 	return auth.User[User](ctx)
 }
+
+func Manage(_ context.Context, user *User) error {
+	return auth.Allow(user.Email == "dan@danmatthews.me")
+}

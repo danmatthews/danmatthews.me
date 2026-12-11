@@ -1,6 +1,6 @@
 # Laravel for Go Application
 
-This is a full-stack Laravel for Go application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Go application with the blog's Vue frontend on Inertia 3 and Tailwind. The generated frontend skill describes React; use `@inertiajs/vue3` and Vue single-file components here.
 
 ## Project Layout
 
@@ -13,7 +13,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia Vue page components.
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 
 ## Commands

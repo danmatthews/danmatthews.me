@@ -18,3 +18,9 @@ services:
       LARAVEL_DEV_SERVER: http://127.0.0.1:8000
     portal:
       title: Site
+  go:
+    command: cd go && APP_URL="$PUBLIC_URL" go run . serve --host=127.0.0.1 --port="$PORT"
+    env:
+      TRUSTED_PROXIES: 127.0.0.1
+    portal:
+      title: Laravel Go blog
