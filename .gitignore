@@ -4,6 +4,8 @@
 /public/hot
 /public/storage
 /storage/*.key
+/storage/go/
+/blog
 /vendor
 .env
 .env.backup

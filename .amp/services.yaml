@@ -17,3 +17,13 @@ services:
       LARAVEL_DEV_SERVER: http://127.0.0.1:8000
     portal:
       title: Site
+  go:
+    command: >-
+      go build -mod=readonly -o storage/go/blog . &&
+      SERVER_PORT="$PORT" APP_URL="$PUBLIC_URL" storage/go/blog
+    port: 8001
+    env:
+      APP_ENV: local
+      GO_TRUSTED_PROXIES: 127.0.0.1
+    portal:
+      title: Laravel Go blog

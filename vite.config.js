@@ -27,7 +27,7 @@ export default defineConfig(({command}) => ({
         }),
         vue(),
         tailwindcss(),
-        watch({
+        process.env.BLOG_BACKEND !== 'go' && watch({
             pattern: "content/**/*.md",
             command: "php artisan graphein:build-posts",
             onInit: command === 'build',
